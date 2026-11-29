@@ -113,7 +113,9 @@ jobs:
       - name: Sign desktop packages
         uses: sigstore/gh-action-sigstore-python@790bc6befb9d733738f18d8f895854b453640ec9 # v3.5.0
         with:
-          inputs: artifact/PCL-CE-*.tar.gz
+          inputs: |
+            artifact/PCL-CE-*.tar.gz
+            artifact/PCL-CE-*.zip
           verify: true
           verify-cert-identity: https://github.com/${{ github.repository }}/.github/workflows/release-publish.yml@${{ github.ref }}
           verify-oidc-issuer: https://token.actions.githubusercontent.com
