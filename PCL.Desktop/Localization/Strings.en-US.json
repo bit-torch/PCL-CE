@@ -414,5 +414,26 @@
   "resources.favorite.toggle": "Save project",
   "resources.favorite.remove": "Remove",
   "resources.favorites.title": "Saved projects",
-  "resources.favorites.empty": "No saved projects yet. Search and use “Save project” to keep one here"
+  "resources.favorites.empty": "No saved projects yet. Search and use “Save project” to keep one here",
+
+  "launch.tools.title": "Instance tools & mods",
+  "launch.duplicate.hint": "New instance name (letters, digits, dot, underscore, dash)",
+  "launch.duplicate.action": "Duplicate instance",
+  "launch.duplicate.suffix": "copy",
+  "launch.status.duplicated": "Duplicated as instance {0}",
+  "launch.error.duplicate": "Failed to duplicate instance: ",
+  "launch.mods.count": "{0} mods loaded",
+  "launch.mods.empty": "The mods folder is empty",
+  "launch.mods.failed": "Mod operation failed: ",
+  "launch.mods.refresh": "Refresh mods",
+  "launch.mods.backup": "Back up mods",
+  "launch.mods.backupDone": "Mods backed up: {0}",
+  "launch.mods.restore": "Restore",
+  "launch.mods.restoreDone": "Restored {0} files",
+  "launch.mods.nestedScan": "Scan nested mods",
+  "launch.mods.nestedCount": "Found {0} nested mods",
+  "launch.mods.nestedEmpty": "No nested mods found",
+  "launch.mods.nestedTitle": "Jar-in-Jar nested mods",
+  "launch.mods.backupsTitle": "Mod backups",
+  "launch.mods.toggle": "Enable / disable"
 }

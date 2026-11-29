@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:PCL.Desktop.ViewModels"
              xmlns:loc="using:PCL.Desktop.Localization"
+             xmlns:gamedata="using:PCL.Kernel.GameData"
              xmlns:versions="using:PCL.Kernel.Versions"
              x:Class="PCL.Desktop.Views.LaunchView"
              x:DataType="vm:LaunchViewModel">
@@ -155,6 +156,100 @@
                         <Button Classes="ghost"
                                 Content="{loc:Localize Key=launch.action.saveInstance}"
                                 Command="{Binding SaveInstanceSettingsCommand}" />
+                    </StackPanel>
+                </Expander>
+
+                <Expander Header="{loc:Localize Key=launch.tools.title}" IsExpanded="False">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,10,Auto">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding DuplicateName}"
+                                     Watermark="{loc:Localize Key=launch.duplicate.hint}" />
+                            <Button Grid.Column="2"
+                                    Classes="ghost"
+                                    Content="{loc:Localize Key=launch.duplicate.action}"
+                                    Command="{Binding DuplicateInstanceCommand}" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding ModsStatus}"
+                                       Classes="caption"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <Button Classes="ghost"
+                                        Content="{loc:Localize Key=launch.mods.refresh}"
+                                        Command="{Binding RefreshModsCommand}" />
+                                <Button Classes="ghost"
+                                        Content="{loc:Localize Key=launch.mods.backup}"
+                                        Command="{Binding BackupModsCommand}" />
+                                <Button Classes="ghost"
+                                        Content="{loc:Localize Key=launch.mods.nestedScan}"
+                                        Command="{Binding ScanNestedModsCommand}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Mods}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="gamedata:ModEntry">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="{Binding DisplayName}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding SizeLabel}" Classes="caption" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1"
+                                                Classes="ghost"
+                                                VerticalAlignment="Center"
+                                                Content="{loc:Localize Key=launch.mods.toggle}"
+                                                Command="{Binding $parent[UserControl].((vm:LaunchViewModel)DataContext).ToggleModCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel Spacing="4" IsVisible="{Binding HasNestedMods}">
+                            <TextBlock Text="{loc:Localize Key=launch.mods.nestedTitle}" Classes="caption" />
+                            <ItemsControl ItemsSource="{Binding NestedMods}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="gamedata:NestedMod">
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                                            <TextBlock Text="{Binding EntryPath}"
+                                                       Classes="muted"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding SizeLabel}"
+                                                       Classes="caption" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{loc:Localize Key=launch.mods.backupsTitle}" Classes="caption" />
+                            <ItemsControl ItemsSource="{Binding ModBackups}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="gamedata:ModBackup">
+                                        <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,3">
+                                            <TextBlock Text="{Binding Name}"
+                                                       Classes="muted"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding SizeLabel}"
+                                                       Classes="caption"
+                                                       Margin="8,0"
+                                                       VerticalAlignment="Center" />
+                                            <Button Grid.Column="2"
+                                                    Classes="ghost"
+                                                    Content="{loc:Localize Key=launch.mods.restore}"
+                                                    Command="{Binding $parent[UserControl].((vm:LaunchViewModel)DataContext).RestoreModsCommand}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                     </StackPanel>
                 </Expander>
 

@@ -414,5 +414,26 @@
   "resources.favorite.toggle": "收藏项目",
   "resources.favorite.remove": "取消收藏",
   "resources.favorites.title": "我的收藏",
-  "resources.favorites.empty": "还没有收藏项目，搜索后点击“收藏项目”即可保存"
+  "resources.favorites.empty": "还没有收藏项目，搜索后点击“收藏项目”即可保存",
+
+  "launch.tools.title": "实例工具与模组",
+  "launch.duplicate.hint": "新实例名（字母、数字、点、下划线、短横线）",
+  "launch.duplicate.action": "复制实例",
+  "launch.duplicate.suffix": "副本",
+  "launch.status.duplicated": "已复制为实例 {0}",
+  "launch.error.duplicate": "复制实例失败：",
+  "launch.mods.count": "已加载 {0} 个模组",
+  "launch.mods.empty": "mods 目录为空",
+  "launch.mods.failed": "模组操作失败：",
+  "launch.mods.refresh": "刷新模组",
+  "launch.mods.backup": "备份模组",
+  "launch.mods.backupDone": "模组已备份：{0}",
+  "launch.mods.restore": "恢复",
+  "launch.mods.restoreDone": "已恢复 {0} 个文件",
+  "launch.mods.nestedScan": "扫描嵌套模组",
+  "launch.mods.nestedCount": "发现 {0} 个内嵌模组",
+  "launch.mods.nestedEmpty": "没有发现内嵌模组",
+  "launch.mods.nestedTitle": "Jar-in-Jar 内嵌模组",
+  "launch.mods.backupsTitle": "模组备份",
+  "launch.mods.toggle": "启用 / 禁用"
 }

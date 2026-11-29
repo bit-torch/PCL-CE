@@ -8,6 +8,7 @@ using PCL.Desktop.Localization;
 using PCL.Desktop.Services;
 using PCL.Kernel.Accounts;
 using PCL.Kernel.App;
+using PCL.Kernel.GameData;
 using PCL.Kernel.Install;
 using PCL.Kernel.Java;
 using PCL.Kernel.Launch;
@@ -37,6 +38,24 @@ public partial class LaunchViewModel : ObservableObject
     }
 
     public ObservableCollection<InstalledVersion> Versions { get; } = [];
+
+    public ObservableCollection<ModEntry> Mods { get; } = [];
+
+    public ObservableCollection<ModBackup> ModBackups { get; } = [];
+
+    public ObservableCollection<NestedMod> NestedMods { get; } = [];
+
+    [ObservableProperty]
+    private string duplicateName = "";
+
+    [ObservableProperty]
+    private string modsStatus = "";
+
+    [ObservableProperty]
+    private bool hasMods;
+
+    [ObservableProperty]
+    private bool hasNestedMods;
 
     public string ExportDialogTitle => _strings["launch.export.dialog"];
 
@@ -94,7 +113,14 @@ public partial class LaunchViewModel : ObservableObject
     {
         IsDeleteConfirmed = false;
         LoadInstanceSettings(value);
+        DuplicateName = string.IsNullOrWhiteSpace(value?.Id) ? "" : value!.Id + "-copy";
+        RefreshMods();
     }
+
+    private string CurrentGameDirectory => SelectedVersion is null
+        ? _services.Paths.GameDirectory
+        : _services.VersionManager.ResolveGameDirectory(
+            SelectedVersion.Id, _services.Settings.IsolateVersions);
 
     public void RefreshList()
     {
@@ -245,6 +271,150 @@ public partial class LaunchViewModel : ObservableObject
         catch (Exception ex)
         {
             Status = _strings["launch.error.delete"] + ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private void RefreshMods()
+    {
+        Mods.Clear();
+        ModBackups.Clear();
+        NestedMods.Clear();
+        HasNestedMods = false;
+
+        if (SelectedVersion is null)
+        {
+            HasMods = false;
+            ModsStatus = _strings["launch.mods.empty"];
+            return;
+        }
+
+        try
+        {
+            var directory = CurrentGameDirectory;
+            foreach (var mod in ModScanner.Scan(directory))
+                Mods.Add(mod);
+
+            foreach (var backup in ModBackupService.ListBackups(_services.Paths))
+                ModBackups.Add(backup);
+
+            HasMods = Mods.Count > 0;
+            ModsStatus = HasMods
+                ? string.Format(_strings["launch.mods.count"], Mods.Count)
+                : _strings["launch.mods.empty"];
+        }
+        catch (Exception ex)
+        {
+            ModsStatus = _strings["launch.mods.failed"] + ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleMod(ModEntry? mod)
+    {
+        if (mod is null)
+            return;
+
+        try
+        {
+            ModScanner.SetEnabled(CurrentGameDirectory, mod.FileName, !mod.Enabled);
+            RefreshMods();
+        }
+        catch (Exception ex)
+        {
+            ModsStatus = _strings["launch.mods.failed"] + ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private void BackupMods()
+    {
+        if (SelectedVersion is null)
+        {
+            ModsStatus = _strings["launch.status.select"];
+            return;
+        }
+
+        try
+        {
+            var path = ModBackupService.CreateBackup(_services.Paths, CurrentGameDirectory);
+            RefreshMods();
+            ModsStatus = string.Format(_strings["launch.mods.backupDone"], Path.GetFileName(path));
+        }
+        catch (Exception ex)
+        {
+            ModsStatus = _strings["launch.mods.failed"] + ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private void RestoreMods(ModBackup? backup)
+    {
+        if (backup is null || SelectedVersion is null)
+            return;
+
+        try
+        {
+            var count = ModBackupService.Restore(backup.FilePath, CurrentGameDirectory);
+            RefreshMods();
+            ModsStatus = string.Format(_strings["launch.mods.restoreDone"], count);
+        }
+        catch (Exception ex)
+        {
+            ModsStatus = _strings["launch.mods.failed"] + ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private void ScanNestedMods()
+    {
+        NestedMods.Clear();
+        if (SelectedVersion is null)
+            return;
+
+        foreach (var nested in ModBackupService.ScanAllNested(CurrentGameDirectory))
+            NestedMods.Add(nested);
+
+        HasNestedMods = NestedMods.Count > 0;
+        ModsStatus = HasNestedMods
+            ? string.Format(_strings["launch.mods.nestedCount"], NestedMods.Count)
+            : _strings["launch.mods.nestedEmpty"];
+    }
+
+    [RelayCommand]
+    private void DuplicateInstance()
+    {
+        if (SelectedVersion is not { } source)
+        {
+            Status = _strings["launch.status.select"];
+            return;
+        }
+
+        try
+        {
+            var duplicated = _services.VersionManager.Duplicate(source, DuplicateName);
+            var original = _services.InstanceSettings.Get(source.Id);
+            _services.InstanceSettings.Set(duplicated.Id, new InstanceSettings
+            {
+                Title = string.IsNullOrWhiteSpace(original.Title)
+                    ? duplicated.Id
+                    : original.Title + " " + _strings["launch.duplicate.suffix"],
+                JavaPath = original.JavaPath,
+                MaxMemoryMb = original.MaxMemoryMb,
+                JvmArguments = original.JvmArguments,
+                GameArguments = original.GameArguments,
+                WindowWidth = original.WindowWidth,
+                WindowHeight = original.WindowHeight
+            });
+
+            RefreshList();
+            SelectedVersion = Versions.FirstOrDefault(version => version.Id == duplicated.Id)
+                              ?? SelectedVersion;
+            Status = string.Format(_strings["launch.status.duplicated"], duplicated.Id);
+        }
+        catch (Exception ex)
+        {
+            Status = _strings["launch.error.duplicate"] + ex.Message;
         }
     }
 
