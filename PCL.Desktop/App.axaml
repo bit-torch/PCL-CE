@@ -5,9 +5,6 @@
              x:Class="PCL.Desktop.App"
              RequestedThemeVariant="Light">
     <Application.Resources>
-        <SolidColorBrush x:Key="AccentBrush" Color="#2F6BFF" />
-        <SolidColorBrush x:Key="AccentHoverBrush" Color="#2459D6" />
-        <SolidColorBrush x:Key="AccentSoftBrush" Color="#EAF0FF" />
         <FontFamily x:Key="AppFontFamily">Inter, Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC</FontFamily>
     </Application.Resources>
     <Application.Styles>

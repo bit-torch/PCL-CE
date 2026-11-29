@@ -24,8 +24,9 @@ public partial class LaunchViewModel : ObservableObject
     private readonly Func<Task<bool>> _licenseGate;
     private GameSession? _session;
 
-    public LaunchViewModel(LauncherServices services, Func<Task<bool>> licenseGate)
+    public LaunchViewModel(LauncherServices services, Func<Task<bool>> licenseGate, HomeViewModel home)
     {
+        Home = home;
         _services = services;
         _strings = services.Localization;
         _licenseGate = licenseGate;
@@ -36,6 +37,8 @@ public partial class LaunchViewModel : ObservableObject
         status = _strings["launch.status.waiting"];
         RefreshList();
     }
+
+    public HomeViewModel Home { get; }
 
     public ObservableCollection<InstalledVersion> Versions { get; } = [];
 
@@ -56,6 +59,8 @@ public partial class LaunchViewModel : ObservableObject
 
     [ObservableProperty]
     private bool hasNestedMods;
+
+    public string SelectedVersionLabel => SelectedVersion?.DisplayName ?? _strings["launch.status.none"];
 
     public string ExportDialogTitle => _strings["launch.export.dialog"];
 
@@ -112,6 +117,7 @@ public partial class LaunchViewModel : ObservableObject
     partial void OnSelectedVersionChanged(InstalledVersion? value)
     {
         IsDeleteConfirmed = false;
+        OnPropertyChanged(nameof(SelectedVersionLabel));
         LoadInstanceSettings(value);
         DuplicateName = string.IsNullOrWhiteSpace(value?.Id) ? "" : value!.Id + "-copy";
         RefreshMods();
