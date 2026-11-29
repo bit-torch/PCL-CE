@@ -435,5 +435,10 @@
   "launch.mods.nestedEmpty": "No nested mods found",
   "launch.mods.nestedTitle": "Jar-in-Jar nested mods",
   "launch.mods.backupsTitle": "Mod backups",
-  "launch.mods.toggle": "Enable / disable"
+  "launch.mods.toggle": "Enable / disable",
+
+  "settings.appearance.accent": "Accent color",
+  "settings.appearance.accentHint": "Hex color, e.g. #2F6BFF",
+  "settings.appearance.font": "UI font",
+  "settings.appearance.fontHint": "Leave empty for the built-in font stack"
 }

@@ -25,6 +25,7 @@ public partial class App : Application
             RequestedThemeVariant = services.Settings.DarkTheme
                 ? ThemeVariant.Dark
                 : ThemeVariant.Light;
+            AppearanceService.Apply(services.Settings);
 
             var window = new MainWindow();
             var assembly = typeof(App).Assembly.GetName().Name;

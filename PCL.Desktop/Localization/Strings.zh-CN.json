@@ -435,5 +435,10 @@
   "launch.mods.nestedEmpty": "没有发现内嵌模组",
   "launch.mods.nestedTitle": "Jar-in-Jar 内嵌模组",
   "launch.mods.backupsTitle": "模组备份",
-  "launch.mods.toggle": "启用 / 禁用"
+  "launch.mods.toggle": "启用 / 禁用",
+
+  "settings.appearance.accent": "强调色",
+  "settings.appearance.accentHint": "十六进制颜色，例如 #2F6BFF",
+  "settings.appearance.font": "界面字体",
+  "settings.appearance.fontHint": "留空使用内置字体栈，例如 Microsoft YaHei UI"
 }
