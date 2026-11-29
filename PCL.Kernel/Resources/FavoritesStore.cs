@@ -14,6 +14,10 @@ public sealed record FavoriteResource(
     string ProjectType,
     string PageUrl)
 {
+    public string AuthorLabel => $"by {Author}";
+
+    public string MetaLabel => $"{AuthorLabel} · {DownloadsLabel}";
+
     public string DownloadsLabel => Downloads >= 1_000_000
         ? $"{Downloads / 1_000_000d:0.#}M"
         : Downloads >= 1_000

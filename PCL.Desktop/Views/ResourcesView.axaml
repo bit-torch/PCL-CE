@@ -114,14 +114,52 @@
                         <ProgressBar Value="{Binding Progress}" Maximum="100" />
                     </StackPanel>
 
-                    <Button Classes="primary"
-                            HorizontalAlignment="Right"
-                            Content="{loc:Localize Key=resources.install.action}"
-                            Command="{Binding InstallCommand}"
-                            IsEnabled="{Binding !IsInstalling}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                        <Button Classes="ghost"
+                                Content="{loc:Localize Key=resources.favorite.toggle}"
+                                Command="{Binding ToggleFavoriteCommand}" />
+                        <Button Classes="primary"
+                                Content="{loc:Localize Key=resources.install.action}"
+                                Command="{Binding InstallCommand}"
+                                IsEnabled="{Binding !IsInstalling}" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </Grid>
+
+        <Border Classes="card">
+            <StackPanel Spacing="12">
+                <TextBlock Text="{loc:Localize Key=resources.favorites.title}" Classes="section" />
+                <TextBlock Text="{loc:Localize Key=resources.favorites.empty}"
+                           Classes="caption"
+                           IsVisible="{Binding !HasFavorites}" />
+
+                <ItemsControl ItemsSource="{Binding FavoriteItems}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="resources:FavoriteResource">
+                            <Border Padding="0,10"
+                                    BorderThickness="0,1,0,0"
+                                    BorderBrush="{DynamicResource BorderBrush}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding MetaLabel}" Classes="caption" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Classes="ghost"
+                                            VerticalAlignment="Center"
+                                            Content="{loc:Localize Key=resources.favorite.remove}"
+                                            Command="{Binding $parent[UserControl].((vm:ResourcesViewModel)DataContext).RemoveFavoriteCommand}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
 
         <TextBlock Text="{Binding Status}" Classes="muted" TextWrapping="Wrap" />
     </StackPanel>

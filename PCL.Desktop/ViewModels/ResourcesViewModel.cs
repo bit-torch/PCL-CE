@@ -40,6 +40,7 @@ public partial class ResourcesViewModel : ObservableObject
         selectedType = TypeOptions[0];
         selectedLoader = LoaderOptions[0];
         status = _strings["resources.status.idle"];
+        RefreshFavorites();
 
         foreach (var target in InstanceTargets.Build(_services, _strings))
             Targets.Add(target);
@@ -55,6 +56,11 @@ public partial class ResourcesViewModel : ObservableObject
     public ObservableCollection<ResourceProject> Projects { get; } = [];
 
     public ObservableCollection<ResourceVersion> Versions { get; } = [];
+
+    public ObservableCollection<FavoriteResource> FavoriteItems { get; } = [];
+
+    [ObservableProperty]
+    private bool hasFavorites;
 
     public ObservableCollection<string> GameVersions { get; } = [];
 
@@ -159,6 +165,44 @@ public partial class ResourcesViewModel : ObservableObject
         {
             IsBusy = false;
         }
+    }
+
+    [RelayCommand]
+    private void ToggleFavorite()
+    {
+        if (SelectedProject is not { } project)
+            return;
+
+        _services.Favorites.Toggle(new FavoriteResource(
+            project.Id,
+            project.Title,
+            project.Description,
+            project.Author,
+            project.IconUrl,
+            project.Downloads,
+            project.ProjectType,
+            $"https://modrinth.com/{project.ProjectType}/{project.Slug}"));
+
+        RefreshFavorites();
+    }
+
+    [RelayCommand]
+    private void RemoveFavorite(FavoriteResource? item)
+    {
+        if (item is null)
+            return;
+
+        _services.Favorites.Remove(item.Id);
+        RefreshFavorites();
+    }
+
+    private void RefreshFavorites()
+    {
+        FavoriteItems.Clear();
+        foreach (var item in _services.Favorites.Items)
+            FavoriteItems.Add(item);
+
+        HasFavorites = FavoriteItems.Count > 0;
     }
 
     [RelayCommand]

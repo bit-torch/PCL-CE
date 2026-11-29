@@ -57,6 +57,7 @@ public sealed class LauncherServices : IDisposable
             Downloads, Path.Combine(Paths.CacheDirectory, "updates"));
         VersionManager = new VersionManager(Paths);
         InstanceSettings = InstanceSettingsStore.Load(Paths);
+        Favorites = new FavoritesStore(Paths);
         Launcher = new GameLauncher(Paths);
         UrlOpener = new SystemUrlOpener();
         Platform = new DesktopPlatformInfo(Paths);
@@ -101,6 +102,8 @@ public sealed class LauncherServices : IDisposable
     public VersionManager VersionManager { get; }
 
     public InstanceSettingsStore InstanceSettings { get; }
+
+    public FavoritesStore Favorites { get; }
 
     public GameLauncher Launcher { get; }
 

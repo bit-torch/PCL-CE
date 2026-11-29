@@ -409,5 +409,10 @@
   "about.help.refresh": "刷新反馈",
   "about.help.loading": "正在加载反馈…",
   "about.help.empty": "当前没有未解决的 Issue",
-  "about.help.failed": "无法获取反馈列表，请检查网络"
+  "about.help.failed": "无法获取反馈列表，请检查网络",
+
+  "resources.favorite.toggle": "收藏项目",
+  "resources.favorite.remove": "取消收藏",
+  "resources.favorites.title": "我的收藏",
+  "resources.favorites.empty": "还没有收藏项目，搜索后点击“收藏项目”即可保存"
 }

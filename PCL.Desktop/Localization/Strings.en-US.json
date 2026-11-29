@@ -409,5 +409,10 @@
   "about.help.refresh": "Refresh feedback",
   "about.help.loading": "Loading feedback…",
   "about.help.empty": "No open issues right now",
-  "about.help.failed": "Unable to load issues, check your network"
+  "about.help.failed": "Unable to load issues, check your network",
+
+  "resources.favorite.toggle": "Save project",
+  "resources.favorite.remove": "Remove",
+  "resources.favorites.title": "Saved projects",
+  "resources.favorites.empty": "No saved projects yet. Search and use “Save project” to keep one here"
 }
