@@ -396,5 +396,18 @@
   "settings.launch.gameHint": "e.g. --demo; split by whitespace",
   "settings.launch.width": "Window width",
   "settings.launch.height": "Window height",
-  "settings.launch.fullscreen": "Start fullscreen"
+  "settings.launch.fullscreen": "Start fullscreen",
+
+  "home.news.title": "Community updates",
+  "home.news.refresh": "Refresh news",
+  "home.news.open": "Open article",
+  "home.news.empty": "No updates available",
+  "home.news.failed": "Unable to load news, check your network",
+
+  "about.help.title": "Help & feedback",
+  "about.help.description": "Review known issues and community reports, or open a new issue on the repository",
+  "about.help.refresh": "Refresh feedback",
+  "about.help.loading": "Loading feedback…",
+  "about.help.empty": "No open issues right now",
+  "about.help.failed": "Unable to load issues, check your network"
 }

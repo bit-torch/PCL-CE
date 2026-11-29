@@ -17,6 +17,8 @@ public sealed record GitHubIssue(
 
     public string CreatedLabel => CreatedAt.ToLocalTime().ToString("yyyy-MM-dd");
 
+    public string MetaLabel => $"{Author} · {CreatedLabel}";
+
     public string LabelsLabel => Labels.Count == 0 ? string.Empty : string.Join(" · ", Labels);
 }
 
