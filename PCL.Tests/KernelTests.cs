@@ -284,8 +284,8 @@ public sealed class JavaRuntimeServiceTests
         try
         {
             var relative = OperatingSystem.IsWindows()
-                ? "bin/java.exe"
-                : "jre.bundle/Contents/Home/bin/java";
+                ? Path.Combine("bin", "java.exe")
+                : Path.Combine("jre.bundle", "Contents", "Home", "bin", "java");
             var path = Path.Combine(directory, relative);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllText(path, "");
