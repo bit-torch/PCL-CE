@@ -10,7 +10,7 @@
 
     <StackPanel Spacing="18">
 
-        <Border Classes="card">
+        <Border Classes="card" Tag="install">
             <StackPanel Spacing="18">
                 <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Spacing="5">
@@ -61,7 +61,7 @@
             </StackPanel>
         </Border>
 
-        <Border Classes="card">
+        <Border Classes="card" Tag="loaders">
             <StackPanel Spacing="16">
                 <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Spacing="5">
