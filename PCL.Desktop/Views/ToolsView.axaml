@@ -113,6 +113,19 @@
                                 IsEnabled="{Binding HasSelectedServer}"
                                 Command="{Binding DeleteServerCommand}" />
                         <StackPanel Spacing="6">
+                            <TextBlock Text="{loc:Localize Key=tools.ping.title}" Classes="caption" />
+                            <TextBox Text="{Binding PingAddress}"
+                                     Watermark="{loc:Localize Key=tools.ping.hint}" />
+                            <Button Classes="ghost"
+                                    HorizontalAlignment="Left"
+                                    Content="{loc:Localize Key=tools.ping.action}"
+                                    Command="{Binding PingServerCommand}"
+                                    IsEnabled="{Binding !IsPinging}" />
+                            <TextBlock Text="{Binding PingStatus}"
+                                       Classes="caption"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
                             <TextBox Watermark="{loc:Localize Key=tools.servers.nameHint}"
                                      Text="{Binding NewServerName}" />
                             <TextBox Watermark="{loc:Localize Key=tools.servers.ipHint}"

@@ -440,5 +440,12 @@
   "settings.appearance.accent": "Accent color",
   "settings.appearance.accentHint": "Hex color, e.g. #2F6BFF",
   "settings.appearance.font": "UI font",
-  "settings.appearance.fontHint": "Leave empty for the built-in font stack"
+  "settings.appearance.fontHint": "Leave empty for the built-in font stack",
+
+  "tools.ping.title": "Server status ping",
+  "tools.ping.hint": "host or host:port; leave empty to use the selected server",
+  "tools.ping.action": "Ping server",
+  "tools.ping.running": "Connecting to server…",
+  "tools.ping.result": "{0} · {1}/{2} online · {3} · {4} ms",
+  "tools.ping.failed": "Ping failed: "
 }

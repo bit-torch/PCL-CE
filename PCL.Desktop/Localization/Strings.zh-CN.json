@@ -440,5 +440,12 @@
   "settings.appearance.accent": "强调色",
   "settings.appearance.accentHint": "十六进制颜色，例如 #2F6BFF",
   "settings.appearance.font": "界面字体",
-  "settings.appearance.fontHint": "留空使用内置字体栈，例如 Microsoft YaHei UI"
+  "settings.appearance.fontHint": "留空使用内置字体栈，例如 Microsoft YaHei UI",
+
+  "tools.ping.title": "服务器状态探测",
+  "tools.ping.hint": "地址或 地址:端口，留空则使用选中服务器",
+  "tools.ping.action": "探测服务器",
+  "tools.ping.running": "正在连接服务器…",
+  "tools.ping.result": "{0} · {1}/{2} 在线 · {3} · {4} ms",
+  "tools.ping.failed": "探测失败："
 }
