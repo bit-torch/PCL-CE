@@ -6,10 +6,10 @@
              x:Class="PCL.Desktop.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
 
-    <Grid ColumnDefinitions="*,18,320">
+    <StackPanel Spacing="12">
 
-        <StackPanel Grid.Column="0" Spacing="18">
-            <Border Classes="card">
+        <StackPanel Spacing="12">
+            <Border Classes="card" Tag="settings">
                 <StackPanel Spacing="18">
                     <StackPanel Spacing="5">
                         <TextBlock Text="{loc:Localize Key=settings.title}" Classes="h2" />
@@ -78,7 +78,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card">
+            <Border Classes="card" Tag="accounts">
                 <StackPanel Spacing="14">
                     <StackPanel Spacing="5">
                         <TextBlock Text="{loc:Localize Key=settings.accounts.title}" Classes="h2" />
@@ -86,7 +86,7 @@
                                    Text="{loc:Localize Key=settings.accounts.description}" />
                     </StackPanel>
 
-                    <ListBox ItemsSource="{Binding Accounts}"
+                    <ListBox AutoScrollToSelectedItem="False" ItemsSource="{Binding Accounts}"
                              SelectedItem="{Binding SelectedAccount}"
                              MaxHeight="140" />
 
@@ -178,8 +178,8 @@
             </Border>
         </StackPanel>
 
-        <StackPanel Grid.Column="2" Spacing="18">
-            <Border Classes="card" Padding="20">
+        <StackPanel Spacing="12">
+            <Border Classes="card" Tag="java" Padding="20">
                 <StackPanel Spacing="10">
                     <StackPanel Spacing="4">
                         <TextBlock Text="{loc:Localize Key=settings.java.title}" Classes="section" />
@@ -188,7 +188,7 @@
                                    Text="{loc:Localize Key=settings.java.description}" />
                     </StackPanel>
 
-                    <ListBox ItemsSource="{Binding JavaRuntimes}"
+                    <ListBox AutoScrollToSelectedItem="False" ItemsSource="{Binding JavaRuntimes}"
                              SelectedItem="{Binding SelectedJavaRuntime}"
                              MaxHeight="150">
                         <ListBox.ItemTemplate>
@@ -238,7 +238,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card" Padding="20">
+            <Border Classes="card" Tag="appearance" Padding="20">
                 <StackPanel Spacing="10">
                     <TextBlock Text="{loc:Localize Key=settings.appearance.title}" Classes="section" />
                     <CheckBox Content="{loc:Localize Key=settings.appearance.dark}"
@@ -263,7 +263,7 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <Border Classes="card" Padding="20">
+            <Border Classes="card" Tag="download" Padding="20">
                 <StackPanel Spacing="10">
                     <StackPanel Spacing="4">
                         <TextBlock Text="{loc:Localize Key=settings.download.title}" Classes="section" />
@@ -335,7 +335,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card" Padding="20">
+            <Border Classes="card" Tag="arguments" Padding="20">
                 <StackPanel Spacing="10">
                     <StackPanel Spacing="4">
                         <TextBlock Text="{loc:Localize Key=settings.launch.title}" Classes="section" />
@@ -381,7 +381,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card" Padding="20">
+            <Border Classes="card" Tag="config" Padding="20">
                 <StackPanel Spacing="10">
                     <TextBlock Text="{loc:Localize Key=settings.config.title}" Classes="section" />
                     <TextBlock Classes="muted"
@@ -397,5 +397,5 @@
                 </StackPanel>
             </Border>
         </StackPanel>
-    </Grid>
+    </StackPanel>
 </UserControl>

@@ -7,10 +7,10 @@
              x:Class="PCL.Desktop.Views.ToolsView"
              x:DataType="vm:ToolsViewModel">
 
-    <ScrollViewer>
+    <Border>
         <StackPanel Spacing="18">
 
-            <Border Classes="card">
+            <Border Classes="card" Tag="tools">
                 <StackPanel Spacing="6">
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Spacing="5">
@@ -44,9 +44,9 @@
                 </StackPanel>
             </Border>
 
-            <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Spacing="12">
 
-                <Border Grid.Column="0" Classes="card">
+                <Border Classes="card" Tag="worlds">
                     <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Text="{loc:Localize Key=tools.saves.title}" Classes="section" />
@@ -88,7 +88,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="2" Classes="card">
+                <Border Classes="card">
                     <StackPanel Spacing="10">
                         <TextBlock Text="{loc:Localize Key=tools.servers.title}" Classes="section" />
                         <ListBox ItemsSource="{Binding Servers}"
@@ -124,11 +124,11 @@
                         </StackPanel>
                     </StackPanel>
                 </Border>
-            </Grid>
+            </StackPanel>
 
-            <Grid ColumnDefinitions="*,18,*">
+            <StackPanel Spacing="12">
 
-                <Border Grid.Column="0" Classes="card">
+                <Border Classes="card">
                     <StackPanel Spacing="10">
                         <TextBlock Text="{loc:Localize Key=tools.screenshots.title}" Classes="section" />
                         <ListBox ItemsSource="{Binding Screenshots}"
@@ -151,7 +151,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="2" Classes="card">
+                <Border Classes="card" Tag="logs">
                     <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Text="{loc:Localize Key=tools.logs.title}" Classes="section" />
@@ -183,7 +183,7 @@
                                    Text="{loc:Localize Key=tools.logs.empty}" />
                     </StackPanel>
                 </Border>
-            </Grid>
+            </StackPanel>
 
             <Border Classes="card">
                 <StackPanel Spacing="10">
@@ -255,7 +255,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card">
+            <Border Classes="card" Tag="mods">
                 <StackPanel Spacing="10">
                     <TextBlock Text="{loc:Localize Key=tools.mods.title}" Classes="section" />
                     <ListBox ItemsSource="{Binding Mods}"
@@ -303,7 +303,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card">
+            <Border Classes="card" Tag="packs">
                 <StackPanel Spacing="10">
                     <StackPanel Spacing="4">
                         <TextBlock Text="{loc:Localize Key=tools.resourcepacks.title}" Classes="section" />
@@ -361,7 +361,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card">
+            <Border Classes="card" Tag="modpacks">
                 <StackPanel Spacing="12">
                     <StackPanel Spacing="5">
                         <TextBlock Text="{loc:Localize Key=tools.modpack.title}" Classes="section" />
@@ -389,7 +389,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Classes="card">
+            <Border Classes="card" Tag="update">
                 <StackPanel Spacing="10">
                     <StackPanel Spacing="5">
                         <TextBlock Text="{loc:Localize Key=tools.update.title}" Classes="section" />
@@ -438,5 +438,5 @@
 
             <TextBlock Text="{Binding Status}" Classes="muted" TextWrapping="Wrap" />
         </StackPanel>
-    </ScrollViewer>
+    </Border>
 </UserControl>

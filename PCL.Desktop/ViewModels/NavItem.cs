@@ -1,19 +1,14 @@
 using Avalonia.Media;
-using PCL.Desktop.Assets;
-using PCL.Desktop.Localization;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace PCL.Desktop.ViewModels;
 
-public sealed record NavItem(string Key, string Label, Geometry Icon)
+public sealed partial class NavItem(string key, string label, Geometry icon) : ObservableObject
 {
-    public static IReadOnlyList<NavItem> CreateDefault(LocalizationService strings) =>
-    [
-        new("home", strings["nav.home"], Icons.Home),
-        new("install", strings["nav.install"], Icons.Install),
-        new("resources", strings["nav.resources"], Icons.Resources),
-        new("tools", strings["nav.tools"], Icons.Tools),
-        new("launch", strings["nav.launch"], Icons.Launch),
-        new("settings", strings["nav.settings"], Icons.Settings),
-        new("about", strings["nav.about"], Icons.About)
-    ];
+    public string Key { get; } = key;
+    public string Label { get; } = label;
+    public Geometry Icon { get; } = icon;
+
+    [ObservableProperty]
+    private bool isSelected;
 }

@@ -12,6 +12,14 @@ public partial class LaunchView : UserControl
         InitializeComponent();
     }
 
+    private void OnInstanceClick(object? sender, RoutedEventArgs e) => WorkspaceTabs.SelectedIndex = 1;
+
+    private void OnAccountsClick(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this)?.DataContext is MainWindowViewModel viewModel)
+            viewModel.NavigateTo("accounts");
+    }
+
     private async void OnExportInstanceClick(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not LaunchViewModel viewModel)

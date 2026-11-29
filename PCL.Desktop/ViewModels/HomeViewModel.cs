@@ -78,9 +78,6 @@ public partial class HomeViewModel : ObservableObject
     private void OpenInstall() => _navigate("install");
 
     [RelayCommand]
-    private void OpenLaunch() => _navigate("launch");
-
-    [RelayCommand]
     private void OpenSettings() => _navigate("settings");
 
     [RelayCommand]
