@@ -4,6 +4,9 @@
              xmlns:views="using:PCL.Desktop.Views"
              x:Class="PCL.Desktop.App"
              RequestedThemeVariant="Light">
+    <Application.Resources>
+        <FontFamily x:Key="AppFontFamily">Inter, Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC</FontFamily>
+    </Application.Resources>
     <Application.Styles>
         <FluentTheme />
         <StyleInclude Source="avares://PCL-CE/Styles/Theme.axaml" />

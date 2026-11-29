@@ -49,7 +49,7 @@
     <Style Selector="Window">
         <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}" />
         <Setter Property="FontFamily"
-                Value="Inter, Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC" />
+                Value="{DynamicResource AppFontFamily}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
     </Style>

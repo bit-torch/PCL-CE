@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:PCL.Desktop.ViewModels"
              xmlns:loc="using:PCL.Desktop.Localization"
+             xmlns:homepage="using:PCL.Kernel.Homepage"
              x:Class="PCL.Desktop.Views.HomeView"
              x:DataType="vm:HomeViewModel">
     <StackPanel Spacing="12">
@@ -34,6 +35,47 @@
                 </Grid>
                 <TextBlock Text="{Binding Status}" Classes="caption" />
                 <Button Classes="link" Content="{loc:Localize Key=home.action.refresh}" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+        </Border>
+        <Border Classes="card">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{loc:Localize Key=home.news.title}" Classes="section" />
+                        <TextBlock Text="{Binding NewsStatus}" Classes="caption" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="ghost"
+                            Content="{loc:Localize Key=home.news.refresh}"
+                            Command="{Binding RefreshCommand}" />
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding News}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="homepage:NewsItem">
+                            <Border Padding="0,10"
+                                    BorderThickness="0,1,0,0"
+                                    BorderBrush="{DynamicResource BorderBrush}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Summary}"
+                                                   Classes="muted"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Version}" Classes="caption" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Classes="ghost"
+                                            VerticalAlignment="Center"
+                                            Content="{loc:Localize Key=home.news.open}"
+                                            Command="{Binding $parent[UserControl].((vm:HomeViewModel)DataContext).OpenNewsCommand}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
         </Border>
     </StackPanel>

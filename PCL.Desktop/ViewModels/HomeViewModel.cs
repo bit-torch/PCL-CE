@@ -1,8 +1,10 @@
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Desktop.Localization;
 using PCL.Desktop.Services;
+using PCL.Kernel.Homepage;
 using PCL.Kernel.Java;
 using PCL.Kernel.Versions;
 
@@ -13,6 +15,7 @@ public partial class HomeViewModel : ObservableObject
     private readonly LauncherServices _services;
     private readonly LocalizationService _strings;
     private readonly Action<string> _navigate;
+    private readonly NewsService _news = new();
 
     public HomeViewModel(LauncherServices services, Action<string> navigate)
     {
@@ -41,6 +44,11 @@ public partial class HomeViewModel : ObservableObject
 
     [ObservableProperty]
     private string status;
+
+    public ObservableCollection<NewsItem> News { get; } = [];
+
+    [ObservableProperty]
+    private string newsStatus = "";
 
     partial void OnGameDirectoryChanged(string value) =>
         OnPropertyChanged(nameof(GameDirectoryLabel));
@@ -71,6 +79,41 @@ public partial class HomeViewModel : ObservableObject
         {
             LatestRelease = _strings["home.latest.failed"];
             Status = _strings["home.error.manifest"] + ex.Message;
+        }
+
+        await RefreshNewsAsync();
+    }
+
+    private async Task RefreshNewsAsync()
+    {
+        try
+        {
+            var items = await _news.GetLatestAsync(4);
+            News.Clear();
+            foreach (var item in items)
+                News.Add(item);
+
+            NewsStatus = News.Count == 0 ? _strings["home.news.empty"] : "";
+        }
+        catch (Exception)
+        {
+            NewsStatus = _strings["home.news.failed"];
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenNewsAsync(NewsItem? item)
+    {
+        if (item is null || string.IsNullOrWhiteSpace(item.Url))
+            return;
+
+        try
+        {
+            await _services.UrlOpener.OpenAsync(new Uri(item.Url));
+        }
+        catch (Exception ex)
+        {
+            Status = ex.Message;
         }
     }
 

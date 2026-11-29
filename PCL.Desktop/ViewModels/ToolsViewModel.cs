@@ -7,6 +7,7 @@ using PCL.Desktop.Services;
 using PCL.Kernel.GameData;
 using PCL.Kernel.Install;
 using PCL.Kernel.Modpacks;
+using PCL.Kernel.Net;
 using PCL.Kernel.Updates;
 
 namespace PCL.Desktop.ViewModels;
@@ -70,6 +71,15 @@ public partial class ToolsViewModel : ObservableObject
     public string LogsDirectory => Path.Combine(GameDirectory, "logs");
 
     public bool HasSelectedSave => SelectedSave is not null;
+
+    [ObservableProperty]
+    private string pingAddress = "";
+
+    [ObservableProperty]
+    private string pingStatus = "";
+
+    [ObservableProperty]
+    private bool isPinging;
 
     public bool HasSelectedServer => SelectedServer is not null;
 
@@ -163,8 +173,12 @@ public partial class ToolsViewModel : ObservableObject
         OnPropertyChanged(nameof(ExportSaveDefaultName));
     }
 
-    partial void OnSelectedServerChanged(ServerEntry? value) =>
+    partial void OnSelectedServerChanged(ServerEntry? value)
+    {
         OnPropertyChanged(nameof(HasSelectedServer));
+        if (value is not null)
+            PingAddress = value.Ip;
+    }
 
     partial void OnSelectedModChanged(ModEntry? value) =>
         OnPropertyChanged(nameof(HasSelectedMod));
@@ -432,6 +446,44 @@ public partial class ToolsViewModel : ObservableObject
         catch (Exception ex)
         {
             Status = _strings["tools.status.error"] + ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private async Task PingServerAsync()
+    {
+        var address = string.IsNullOrWhiteSpace(PingAddress)
+            ? SelectedServer?.Ip
+            : PingAddress.Trim();
+
+        if (string.IsNullOrWhiteSpace(address))
+        {
+            PingStatus = _strings["tools.ping.hint"];
+            return;
+        }
+
+        IsPinging = true;
+        PingStatus = _strings["tools.ping.running"];
+
+        try
+        {
+            var status = await ServerPing.PingAsync(address);
+            PingStatus = string.Format(
+                _strings["tools.ping.result"],
+                string.IsNullOrWhiteSpace(status.Description) ? "—" : status.Description,
+                status.OnlinePlayers,
+                status.MaxPlayers,
+                status.VersionName,
+                status.LatencyMs);
+            Status = PingStatus;
+        }
+        catch (Exception ex)
+        {
+            PingStatus = _strings["tools.ping.failed"] + ex.Message;
+        }
+        finally
+        {
+            IsPinging = false;
         }
     }
 

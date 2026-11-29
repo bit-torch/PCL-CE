@@ -30,6 +30,8 @@ public partial class SettingsViewModel : ObservableObject
         microsoftStatus = _strings["settings.auth.idle"];
         yggdrasilStatus = _strings["settings.auth.idle"];
         darkTheme = services.Settings.DarkTheme;
+        accentColor = services.Settings.AccentColor;
+        uiFontFamily = services.Settings.UiFontFamily;
         checkUpdatesOnStartup = services.Settings.CheckUpdatesOnStartup;
 
         downloadMirror = services.Settings.Download.Mirror;
@@ -83,6 +85,12 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     private bool darkTheme;
+
+    [ObservableProperty]
+    private string accentColor;
+
+    [ObservableProperty]
+    private string uiFontFamily;
 
     [ObservableProperty]
     private bool checkUpdatesOnStartup;
@@ -229,6 +237,11 @@ public partial class SettingsViewModel : ObservableObject
             _services.Settings.IsolateVersions = IsolateVersions;
             _services.Settings.MicrosoftClientId = MicrosoftClientId.Trim();
             _services.Settings.DarkTheme = DarkTheme;
+            _services.Settings.AccentColor = string.IsNullOrWhiteSpace(AccentColor)
+                ? "#2F6BFF"
+                : AccentColor.Trim();
+            _services.Settings.UiFontFamily = UiFontFamily.Trim();
+            AppearanceService.Apply(_services.Settings);
             _services.Settings.Language = SelectedLanguage.Value;
             _services.Settings.CheckUpdatesOnStartup = CheckUpdatesOnStartup;
 

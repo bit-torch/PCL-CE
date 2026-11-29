@@ -243,6 +243,18 @@
                     <TextBlock Text="{loc:Localize Key=settings.appearance.title}" Classes="section" />
                     <CheckBox Content="{loc:Localize Key=settings.appearance.dark}"
                               IsChecked="{Binding DarkTheme}" />
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{loc:Localize Key=settings.appearance.accent}"
+                                   Classes="caption" />
+                        <TextBox Text="{Binding AccentColor}"
+                                 Watermark="{loc:Localize Key=settings.appearance.accentHint}" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="{loc:Localize Key=settings.appearance.font}"
+                                   Classes="caption" />
+                        <TextBox Text="{Binding UiFontFamily}"
+                                 Watermark="{loc:Localize Key=settings.appearance.fontHint}" />
+                    </StackPanel>
                     <CheckBox Content="{loc:Localize Key=settings.appearance.updateCheck}"
                               IsChecked="{Binding CheckUpdatesOnStartup}" />
                     <StackPanel Spacing="5">

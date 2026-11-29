@@ -30,6 +30,12 @@ public sealed class LauncherSettings
 
     public bool DarkTheme { get; set; }
 
+    /// <summary>强调色，十六进制格式，例如 #2F6BFF。</summary>
+    public string AccentColor { get; set; } = "#2F6BFF";
+
+    /// <summary>界面字体；为空时使用内置字体栈。</summary>
+    public string UiFontFamily { get; set; } = "";
+
     /// <summary>界面语言；空字符串表示跟随系统。</summary>
     public string Language { get; set; } = "";
 
